@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: oklch(97% 0.02 250);
+  --color-brand-100: oklch(93% 0.05 250);
+  --color-brand-200: oklch(87% 0.09 250);
+  --color-brand-300: oklch(79% 0.13 250);
+  --color-brand-400: oklch(69% 0.17 250);
+  --color-brand-500: oklch(58% 0.20 250);
+  --color-brand-600: oklch(49% 0.20 250);
+  --color-brand-700: oklch(41% 0.18 250);
+  --color-brand-800: oklch(33% 0.14 250);
+  --color-brand-900: oklch(25% 0.10 250);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 13px;
+  line-height: 1.5;
+  color: theme(colors.zinc.900);
+  background: white;
+  border: 1px solid theme(colors.zinc.300);
+  border-radius: 0.5rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus {
+  border-color: theme(colors.brand.500);
+  box-shadow: 0 0 0 3px theme(colors.brand.100);
+}
+.input::placeholder {
+  color: theme(colors.zinc.400);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  background: theme(colors.brand.600);
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-primary:hover:not(:disabled) {
+  background: theme(colors.brand.700);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: theme(colors.zinc.800);
+  background: theme(colors.zinc.50);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
